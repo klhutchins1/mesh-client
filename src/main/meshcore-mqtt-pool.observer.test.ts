@@ -486,6 +486,33 @@ describe('MeshcoreMqttPool observer', () => {
     expect(pool.getObserverState()).toMatchObject({
       servers: { [LETSMESH]: 'disconnected' },
       sharedServers: [LETSMESH],
+      retryingServers: [LETSMESH],
     });
+  });
+
+  it('tracks backing-off observer sessions in retryingServers until they reconnect or error', () => {
+    pool.setObserver({ ...CONFIG, servers: [LETSMESH, MESHMAPPER] });
+    // Before any session exists, neither host is retrying.
+    expect(pool.getObserverState().retryingServers).toBeUndefined();
+
+    pool.connect(LETSMESH_ID, settings(LETSMESH, { maxRetries: 1 }), {
+      role: 'feed',
+      publishOnly: true,
+    });
+    expect(pool.getObserverState().retryingServers).toBeUndefined();
+
+    // Dropping into backoff reports the host in retryingServers.
+    accept(clients[0]);
+    clients[0].handlers.get('close')?.();
+    expect(pool.getObserverState()).toMatchObject({
+      servers: { [LETSMESH]: 'disconnected', [MESHMAPPER]: 'disconnected' },
+      retryingServers: [LETSMESH],
+    });
+
+    // Exhausting retries transitions the session to terminal error and removes it from retryingServers.
+    vi.advanceTimersByTime(65_000);
+    clients.at(-1)!.handlers.get('close')?.();
+    expect(pool.getObserverState().servers[LETSMESH]).toBe('error');
+    expect(pool.getObserverState().retryingServers).toBeUndefined();
   });
 });
