@@ -515,4 +515,32 @@ describe('MeshcoreMqttPool observer', () => {
     expect(pool.getObserverState().servers[LETSMESH]).toBe('error');
     expect(pool.getObserverState().retryingServers).toBeUndefined();
   });
+
+  it('keeps an observer-owned session in retryingServers even when a peer feed is in terminal error', () => {
+    pool.setObserver({ ...CONFIG, servers: [LETSMESH] });
+    pool.connect('feed-1', settings(LETSMESH, { maxRetries: 1 }), {
+      role: 'feed',
+      publishOnly: true,
+    });
+    // Exhaust the manual feed so it stays in the pool with status === 'error'.
+    clients[0].handlers.get('close')?.();
+    vi.advanceTimersByTime(5_000);
+    clients.at(-1)!.handlers.get('close')?.();
+    expect(pool.getObserverState().servers[LETSMESH]).toBe('error');
+
+    // Open an observer-owned session alongside the terminal peer, then drop it into backoff.
+    pool.connect(LETSMESH_ID, settings(LETSMESH, { maxRetries: 5 }), {
+      role: 'feed',
+      publishOnly: true,
+    });
+    const observerClient = clients.at(-1)!;
+    accept(observerClient);
+    observerClient.handlers.get('close')?.();
+
+    expect(pool.getObserverState()).toMatchObject({
+      servers: { [LETSMESH]: 'disconnected' },
+      retryingServers: [LETSMESH],
+    });
+    expect(pool.getObserverState().sharedServers).toBeUndefined();
+  });
 });

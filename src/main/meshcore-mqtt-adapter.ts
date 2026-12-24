@@ -152,6 +152,7 @@ export class MeshcoreMqttAdapter extends EventEmitter {
   private pingRespLogged = false;
   private retryCount = 0;
   private rapidPostConnectDrops = 0;
+  private lastTransientError: string | null = null;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private lastConnected: number | null = null;
   private disconnectCount = 0;
@@ -380,6 +381,7 @@ export class MeshcoreMqttAdapter extends EventEmitter {
     }
     this.retryCount = 0;
     this.rapidPostConnectDrops = 0;
+    this.lastTransientError = null;
     this.lastConnected = null;
     this.publishOnly = false;
     this.resolveWill = null;
@@ -525,6 +527,7 @@ export class MeshcoreMqttAdapter extends EventEmitter {
       // 'close' — do not treat them as fatal overnight-log errors.
       const isTransient = isTransientNetworkError(err);
       if (isTransient) {
+        this.lastTransientError = sanitized;
         const isMsgTransient =
           err.message === 'Keepalive timeout' || err.message === 'connack timeout';
         const isInitialDrop =
@@ -600,6 +603,7 @@ export class MeshcoreMqttAdapter extends EventEmitter {
       this.clientIdStr = this.client?.options?.clientId ?? '';
       this.lastConnected = Date.now();
       this.lastPacketReceivedAt = Date.now();
+      this.lastTransientError = null;
       this.setStatus('connected');
       this.startConnectionWatchdog();
       this.emit('clientId', this.clientIdStr);
@@ -773,9 +777,12 @@ export class MeshcoreMqttAdapter extends EventEmitter {
       );
 
       if (this.retryCount >= maxRetries) {
-        this.setError(
-          `Connection lost after ${maxRetries} reconnect attempt${maxRetries === 1 ? '' : 's'}`,
-        );
+        const detail = `Connection lost after ${maxRetries} reconnect attempt${maxRetries === 1 ? '' : 's'}`;
+        const causeSuffix = this.lastTransientError
+          ? ` (last error: ${this.lastTransientError})`
+          : '';
+        console.warn(`mcL1669 ${this.logTag}${this.brokerLabel} ${detail}${causeSuffix}`);
+        this.setError(detail);
         return;
       }
 
@@ -916,6 +923,7 @@ export class MeshcoreMqttAdapter extends EventEmitter {
     console.debug(`${this.logTag} power resume — scheduling reconnect`);
     this.retryCount = 0;
     this.rapidPostConnectDrops = 0;
+    this.lastTransientError = null;
     this.lastConnected = null;
     this.powerWakeReconnect = true;
     this.clearReconnectTimer();
