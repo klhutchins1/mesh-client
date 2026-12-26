@@ -2275,6 +2275,28 @@ function LoraConnectionPanelImpl({
     [t],
   );
 
+  /**
+   * Linux: dismissing the PIN prompt must not drop a pairing BlueZ already finished.
+   * Connect only when the panel is idle so a replacement pairing keeps the radio.
+   */
+  const connectIfLinuxPairingBonded = useCallback(
+    async (deviceId: string, bonded: boolean) => {
+      if (pendingPairBleDeviceRef.current != null || linuxPairingRef.current != null) return;
+      if (!bonded) {
+        const pairState = await getWindowsBlePairState(deviceId);
+        if (pairState !== 'paired') return;
+      }
+      if (pendingPairBleDeviceRef.current != null || linuxPairingRef.current != null) return;
+      saveLastBleDevice(protocol, deviceId);
+      setShowPinPrompt(false);
+      setPinInputValue('');
+      setShowRePairButton(false);
+      setConnecting(true);
+      await connectSelectedBleDevice(deviceId);
+    },
+    [connectSelectedBleDevice, protocol],
+  );
+
   // OS-specific: the BlueZ agent can wait for the PIN. Windows still collects it first, because
   // the WinRT path (`windows_pairing.rs`) takes it with the pair request.
   /**
@@ -2288,7 +2310,7 @@ function LoraConnectionPanelImpl({
       pendingPairBleDeviceRef.current = pendingDevice;
       lastSelectedBleMacRef.current = deviceId;
       setManualPairingFallback(false);
-      setPinInputValue('');
+      setPinInputValue(protocol === 'meshtastic' ? '123456' : '');
       setError(null);
       try {
         await previousCancelled;
@@ -2306,7 +2328,10 @@ function LoraConnectionPanelImpl({
         setConnecting(false);
         setConnectionStage('connectionPanel.stageEnterPinLinux');
         await pairing;
-        if (pendingPairBleDeviceRef.current !== pendingDevice) return;
+        if (pendingPairBleDeviceRef.current !== pendingDevice) {
+          await connectIfLinuxPairingBonded(deviceId, true);
+          return;
+        }
         linuxPairingRef.current = null;
         pendingPairBleDeviceRef.current = null;
         saveLastBleDevice(protocol, deviceId);
@@ -2316,7 +2341,10 @@ function LoraConnectionPanelImpl({
         setConnecting(true);
         await connectSelectedBleDevice(deviceId);
       } catch (err) {
-        if (pendingPairBleDeviceRef.current !== pendingDevice) return;
+        if (pendingPairBleDeviceRef.current !== pendingDevice) {
+          await connectIfLinuxPairingBonded(deviceId, false);
+          return;
+        }
         linuxPairingRef.current = null;
         console.warn('mcL1672 [ConnectionPanel] in-app pairing failed: ' + errLikeToLogString(err));
         setError(windowsPairingFailureMessage(err, t, 'linux'));
@@ -2326,7 +2354,7 @@ function LoraConnectionPanelImpl({
         setConnectionStage('connectionPanel.stagePairingFailed');
       }
     },
-    [cancelLinuxPairing, connectSelectedBleDevice, protocol, t],
+    [cancelLinuxPairing, connectIfLinuxPairingBonded, connectSelectedBleDevice, protocol, t],
   );
   useEffect(() => {
     startLinuxPairingRef.current = (deviceId, unpairFirst) => {

@@ -1411,7 +1411,6 @@
     "stagePairingPin": "PIN과 페어링 중…",
     "stagePairingFailed": "페어링에 실패했습니다. 장치를 다시 페어링하십시오.",
     "stageCheckingPairing": "블루투스 페어링 확인 중…",
-    "stageEnterPinLinux": "장치에 표시된 PIN을 입력하세요(먼저 Linux와 페어링).",
     "pinPlaceholder": "PIN",
     "humanize": {
       "prefixedHint": "{{message}} — {{hint}}",
@@ -2248,7 +2247,8 @@
     },
     "coloradoUnsupportedIata": "Colorado Mesh는 콜로라도 지역 코드({{codes}})만 허용하거나 {{iata}}는 브로커에 의해 거부됩니다.",
     "coloradoUseSuggestedIata": "{{iata}}를 사용",
-    "rePairConfirmMessage": "이것은 라디오가 새로운 PIN을 보여주기 전에 현재 페어링을 제거합니다. 취소하거나 페어링이 실패하면 라디오를 다시 페어링해야 합니다."
+    "rePairConfirmMessage": "이것은 라디오가 새로운 PIN을 보여주기 전에 현재 페어링을 제거합니다. 취소하거나 페어링이 실패하면 라디오를 다시 페어링해야 합니다.",
+    "stageEnterPinLinux": "라디오에 지금 표시된 PIN을 입력하세요"
   },
   "contactGroupsModal": {
     "failedLoadMembers": "멤버를 로드하지 못했습니다: {{message}}",

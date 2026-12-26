@@ -286,12 +286,10 @@ describe('ConnectionPanel manual GATT selection', () => {
       await user.click(await screen.findByRole('button', { name: /Test Radio aa:bb:cc:dd:ee:ff/ }));
       const pin = await screen.findByPlaceholderText('PIN');
       // Pairing is already running, so a random-PIN radio is now showing its PIN.
-      expect(window.electronAPI.gattPair).toHaveBeenCalledWith(
-        device.deviceId,
-        '',
-        expect.any(String),
-      );
-      expect(pin).toHaveValue('');
+      expect(window.electronAPI.gattPair).toHaveBeenCalledWith(device.deviceId, '', pairAttempt());
+      expect(pairAttempt()).toEqual(expect.any(String));
+      expect(pin).toHaveValue(protocol === 'meshtastic' ? '123456' : '');
+      await user.clear(pin);
       await user.type(pin, '3456');
       expect(onConnect).not.toHaveBeenCalled();
       await user.click(screen.getByRole('button', { name: 'Submit' }));
@@ -966,6 +964,90 @@ describe('ConnectionPanel manual GATT selection', () => {
       await Promise.resolve();
     });
     expect(onConnect).not.toHaveBeenCalled();
+  });
+
+  it('connects when Cancel lands after Linux pairing already bonded', async () => {
+    const user = userEvent.setup();
+    vi.mocked(window.electronAPI.getPlatform).mockReturnValue('linux');
+    vi.mocked(window.electronAPI.gattPairState)
+      .mockResolvedValueOnce({ ok: true, paired: false })
+      .mockResolvedValue({ ok: true, paired: true });
+    let finishPair!: () => void;
+    vi.mocked(window.electronAPI.gattPair).mockReturnValue(
+      new Promise((resolve) => {
+        finishPair = () => {
+          resolve({ ok: true });
+        };
+      }),
+    );
+    const onConnect = vi.fn().mockResolvedValue(undefined);
+    render(
+      <ConnectionPanel
+        state={disconnectedState}
+        protocol="meshcore"
+        mqttStatus="disconnected"
+        onConnect={onConnect}
+        onAutoConnect={vi.fn().mockResolvedValue(undefined)}
+        onDisconnect={vi.fn().mockResolvedValue(undefined)}
+      />,
+    );
+    const radio = screen.getByText('Radio Connection').closest<HTMLElement>('.bg-deep-black')!;
+    await user.click(within(radio).getByRole('button', { name: 'Connect' }));
+    act(() => discovered?.(device));
+    await user.click(await screen.findByRole('button', { name: /Test Radio aa:bb:cc:dd:ee:ff/ }));
+    await screen.findByPlaceholderText('PIN');
+    await user.click(screen.getAllByRole('button', { name: 'Cancel' })[0]);
+    await act(async () => {
+      finishPair();
+      await Promise.resolve();
+    });
+    await waitFor(() => {
+      expect(onConnect).toHaveBeenCalledExactlyOnceWith('ble', undefined, device.deviceId);
+    });
+  });
+
+  it('connects when Cancel fails the pair after BlueZ already bonded', async () => {
+    const user = userEvent.setup();
+    vi.mocked(window.electronAPI.getPlatform).mockReturnValue('linux');
+    vi.mocked(window.electronAPI.gattPairState)
+      .mockResolvedValueOnce({ ok: true, paired: false })
+      .mockResolvedValue({ ok: true, paired: true });
+    let finishPair!: () => void;
+    vi.mocked(window.electronAPI.gattPair).mockReturnValue(
+      new Promise((resolve) => {
+        finishPair = () => {
+          resolve({
+            ok: false,
+            code: 'connect_timeout',
+            error: 'BlueZ pairing was cancelled or timed out',
+          });
+        };
+      }),
+    );
+    const onConnect = vi.fn().mockResolvedValue(undefined);
+    render(
+      <ConnectionPanel
+        state={disconnectedState}
+        protocol="meshcore"
+        mqttStatus="disconnected"
+        onConnect={onConnect}
+        onAutoConnect={vi.fn().mockResolvedValue(undefined)}
+        onDisconnect={vi.fn().mockResolvedValue(undefined)}
+      />,
+    );
+    const radio = screen.getByText('Radio Connection').closest<HTMLElement>('.bg-deep-black')!;
+    await user.click(within(radio).getByRole('button', { name: 'Connect' }));
+    act(() => discovered?.(device));
+    await user.click(await screen.findByRole('button', { name: /Test Radio aa:bb:cc:dd:ee:ff/ }));
+    await screen.findByPlaceholderText('PIN');
+    await user.click(screen.getAllByRole('button', { name: 'Cancel' })[0]);
+    await act(async () => {
+      finishPair();
+      await Promise.resolve();
+    });
+    await waitFor(() => {
+      expect(onConnect).toHaveBeenCalledExactlyOnceWith('ble', undefined, device.deviceId);
+    });
   });
 
   it('cancels a running Linux pairing when the protocol changes', async () => {

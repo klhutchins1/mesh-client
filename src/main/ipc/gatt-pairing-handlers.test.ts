@@ -166,6 +166,12 @@ describe('gatt:pair-pin and interactive pairing', () => {
     await expect(linux.get('gatt:pair')({}, MAC, '')).resolves.toMatchObject({
       code: 'invalid_attempt',
     });
+    await expect(linux.get('gatt:pair')({}, MAC, '', '')).resolves.toMatchObject({
+      code: 'invalid_attempt',
+    });
+    await expect(linux.get('gatt:pair-pin')({}, MAC, '042917')).resolves.toMatchObject({
+      code: 'invalid_attempt',
+    });
 
     const windows = setup('win32');
     await expect(windows.get('gatt:pair')({}, MAC, '')).resolves.toMatchObject({

@@ -1410,7 +1410,6 @@
     "stagePairingPin": "Couplage avec le code PIN…",
     "stagePairingFailed": "Le couplage a échoué. Veuillez réassocier votre appareil.",
     "stageCheckingPairing": "Vérification du couplage Bluetooth…",
-    "stageEnterPinLinux": "Entrez le code PIN affiché sur votre appareil (appairez-le d'abord avec Linux)",
     "pinPlaceholder": "PIN",
     "humanize": {
       "prefixedHint": "{{message}} — {{hint}}",
@@ -2248,7 +2247,8 @@
     },
     "coloradoUnsupportedIata": "Colorado Mesh n'accepte que les codes de la région du Colorado ({{codes}}) ou le test — {{iata}} est rejeté par le courtier.",
     "coloradoUseSuggestedIata": "Utilisation {{iata}}",
-    "rePairConfirmMessage": "Cela supprime l'appariement actuel avant que la radio ne montre un nouveau code PIN. Si vous annulez ou si l'appariement échoue, vous devrez à nouveau associer la radio."
+    "rePairConfirmMessage": "Cela supprime l'appariement actuel avant que la radio ne montre un nouveau code PIN. Si vous annulez ou si l'appariement échoue, vous devrez à nouveau associer la radio.",
+    "stageEnterPinLinux": "Saisissez le code PIN maintenant affiché sur votre radio"
   },
   "contactGroupsModal": {
     "failedLoadMembers": "Échec du chargement des membres : {{message}}",

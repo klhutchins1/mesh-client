@@ -1438,7 +1438,6 @@
     "stagePairingPin": "Párování s PIN…",
     "stagePairingFailed": "Párování se nezdařilo. Prosím znovu spárujte své zařízení.",
     "stageCheckingPairing": "Kontrola párování Bluetooth…",
-    "stageEnterPinLinux": "Zadejte PIN zobrazený na vašem zařízení (nejprve spárujte s Linuxem)",
     "pinPlaceholder": "PIN",
     "humanize": {
       "prefixedHint": "{{message}} – {{hint}}",
@@ -2276,7 +2275,8 @@
     },
     "coloradoUnsupportedIata": "Colorado Mesh přijímá pouze kódy Colorado regionu ({{codes}}) nebo test - {{iata}} je odmítnut makléřem.",
     "coloradoUseSuggestedIata": "Použití {{iata}}",
-    "rePairConfirmMessage": "Tím se odstraní aktuální párování před tím, než rádio zobrazí nový PIN. Pokud zrušíte nebo spárujete selhání, budete muset rádio znovu spárovat."
+    "rePairConfirmMessage": "Tím se odstraní aktuální párování před tím, než rádio zobrazí nový PIN. Pokud zrušíte nebo spárujete selhání, budete muset rádio znovu spárovat.",
+    "stageEnterPinLinux": "Zadejte PIN, který se teď zobrazuje na rádiu"
   },
   "contactGroupsModal": {
     "failedLoadMembers": "Nepodařilo se načíst členy: {{message}}",

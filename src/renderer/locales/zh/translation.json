@@ -1410,7 +1410,6 @@
     "stagePairingPin": "正在与 PIN 码配对...",
     "stagePairingFailed": "配对失败。请重新配对您的设备。",
     "stageCheckingPairing": "正在检查蓝牙配对...",
-    "stageEnterPinLinux": "输入设备上显示的 PIN（首先与 Linux 配对）",
     "pinPlaceholder": "PIN",
     "humanize": {
       "prefixedHint": "{{message}} — {{hint}}",
@@ -2247,7 +2246,8 @@
     },
     "coloradoUnsupportedIata": "Colorado Mesh 仅接受科罗拉多地区代码({{codes}})或测试——{{iata}} 被代理拒绝。",
     "coloradoUseSuggestedIata": "使用 {{iata}}",
-    "rePairConfirmMessage": "这会在收音机显示新PIN码之前移除当前配对。如果取消或配对失败,则需要再次配对收音机。"
+    "rePairConfirmMessage": "这会在收音机显示新PIN码之前移除当前配对。如果取消或配对失败,则需要再次配对收音机。",
+    "stageEnterPinLinux": "输入无线电上现在显示的PIN"
   },
   "contactGroupsModal": {
     "failedLoadMembers": "无法加载会员： {{message}}",

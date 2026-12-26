@@ -1411,7 +1411,6 @@
     "stagePairingPin": "PIN ile eşleniyor…",
     "stagePairingFailed": "Eşleştirme başarısız oldu. Lütfen cihazınızı yeniden eşleştirin.",
     "stageCheckingPairing": "Bluetooth eşleşmesi kontrol ediliyor…",
-    "stageEnterPinLinux": "Cihazınızda gösterilen PIN'i girin (önce Linux ile eşleştirin)",
     "pinPlaceholder": "PIN",
     "humanize": {
       "prefixedHint": "{{message}} — {{hint}}",
@@ -2248,7 +2247,8 @@
     },
     "coloradoUnsupportedIata": "Colorado Mesh sadece Colorado bölge kodlarını ({{codes}}) veya test kabul edin - {{iata}} broker tarafından reddedilin.",
     "coloradoUseSuggestedIata": "Kullan {{iata}}",
-    "rePairConfirmMessage": "Bu, radyo yeni bir PIN göstermeden önce mevcut eşleştirmeyi ortadan kaldırır. İptal ederseniz veya eşleştirme başarısız olursa, radyo tekrar eşleştirmeniz gerekir."
+    "rePairConfirmMessage": "Bu, radyo yeni bir PIN göstermeden önce mevcut eşleştirmeyi ortadan kaldırır. İptal ederseniz veya eşleştirme başarısız olursa, radyo tekrar eşleştirmeniz gerekir.",
+    "stageEnterPinLinux": "Şimdi radyonuzda gösterilen PIN'i girin"
   },
   "contactGroupsModal": {
     "failedLoadMembers": "Üyeler yüklenemedi: {{message}}",

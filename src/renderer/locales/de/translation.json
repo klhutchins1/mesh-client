@@ -1409,7 +1409,6 @@
     "stagePairingPin": "Mit PIN koppeln…",
     "stagePairingFailed": "Die Kopplung ist fehlgeschlagen. Bitte koppeln Sie Ihr Gerät erneut.",
     "stageCheckingPairing": "Bluetooth-Kopplung wird überprüft…",
-    "stageEnterPinLinux": "Geben Sie die auf Ihrem Gerät angezeigte PIN ein (zuerst mit Linux koppeln).",
     "pinPlaceholder": "PIN",
     "humanize": {
       "prefixedHint": "{{message}} — {{hint}}",
@@ -2248,7 +2247,8 @@
     },
     "coloradoUnsupportedIata": "Colorado Mesh akzeptiert nur Colorado Region Codes ({{codes}}) oder Test — {{iata}} wird vom Broker abgelehnt.",
     "coloradoUseSuggestedIata": "Verwenden Sie {{iata}}",
-    "rePairConfirmMessage": "Dadurch wird die aktuelle Kopplung entfernt, bevor das Radio eine neue PIN zeigt. Wenn Sie abbrechen oder die Kopplung fehlschlägt, müssen Sie das Radio erneut koppeln."
+    "rePairConfirmMessage": "Dadurch wird die aktuelle Kopplung entfernt, bevor das Radio eine neue PIN zeigt. Wenn Sie abbrechen oder die Kopplung fehlschlägt, müssen Sie das Radio erneut koppeln.",
+    "stageEnterPinLinux": "Geben Sie die PIN ein, die jetzt auf Ihrem Radio angezeigt wird"
   },
   "contactGroupsModal": {
     "failedLoadMembers": "Mitglieder konnten nicht geladen werden: {{message}}",

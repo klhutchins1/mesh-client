@@ -1458,7 +1458,6 @@
     "stagePairingPin": "Сполучення з PIN-кодом…",
     "stagePairingFailed": "Не вдалося створити пару. Підключіть пристрій повторно.",
     "stageCheckingPairing": "Перевірка з’єднання Bluetooth…",
-    "stageEnterPinLinux": "Введіть PIN-код, який відображається на вашому пристрої (спочатку з’єднайте з Linux)",
     "pinPlaceholder": "PIN",
     "humanize": {
       "prefixedHint": "{{message}} — {{hint}}",
@@ -2295,7 +2294,8 @@
     },
     "coloradoUnsupportedIata": "Colorado Mesh приймає лише коди регіону Колорадо ({{codes}}) або тест — {{iata}} відхилив брокер.",
     "coloradoUseSuggestedIata": "Використовуйте {{iata}}",
-    "rePairConfirmMessage": "Це видаляє поточне сполучення до того, як радіо покаже новий PIN-кодовий ключ. Якщо ви скасуєте або з'єднаєте невдачу, вам знову потрібно буде з'єднати радіо."
+    "rePairConfirmMessage": "Це видаляє поточне сполучення до того, як радіо покаже новий PIN-кодовий ключ. Якщо ви скасуєте або з'єднаєте невдачу, вам знову потрібно буде з'єднати радіо.",
+    "stageEnterPinLinux": "Введіть PIN, який тепер відображається на вашому радіо"
   },
   "contactGroupsModal": {
     "failedLoadMembers": "Не вдалося завантажити учасників: {{message}}",

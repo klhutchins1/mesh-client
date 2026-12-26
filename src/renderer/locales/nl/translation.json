@@ -1410,7 +1410,6 @@
     "stagePairingPin": "Koppelen met pincode…",
     "stagePairingFailed": "Koppelen is mislukt. Koppel uw apparaat opnieuw.",
     "stageCheckingPairing": "Bluetooth-koppeling controleren…",
-    "stageEnterPinLinux": "Voer de pincode in die op uw apparaat wordt weergegeven (eerst koppelen met Linux)",
     "pinPlaceholder": "PIN",
     "humanize": {
       "prefixedHint": "{{message}} — {{hint}}",
@@ -2248,7 +2247,8 @@
     },
     "coloradoUnsupportedIata": "Colorado Mesh accepteert alleen Colorado regio codes ({{codes}}) of test — {{iata}} wordt afgewezen door de makelaar.",
     "coloradoUseSuggestedIata": "Gebruik {{iata}}",
-    "rePairConfirmMessage": "Dit verwijdert de huidige koppeling voordat de radio een nieuwe pincode toont. Als u annuleert of het koppelen mislukt, moet u de radio opnieuw koppelen."
+    "rePairConfirmMessage": "Dit verwijdert de huidige koppeling voordat de radio een nieuwe pincode toont. Als u annuleert of het koppelen mislukt, moet u de radio opnieuw koppelen.",
+    "stageEnterPinLinux": "Voer de PIN in die nu op uw radio wordt weergegeven"
   },
   "contactGroupsModal": {
     "failedLoadMembers": "Kan leden niet laden: {{message}}",

@@ -1410,7 +1410,6 @@
     "stagePairingPin": "PIN でペアリング中…",
     "stagePairingFailed": "ペアリングに失敗しました。デバイスを再度ペアリングしてください。",
     "stageCheckingPairing": "Bluetooth のペアリングを確認しています…",
-    "stageEnterPinLinux": "デバイスに表示されている PIN を入力します (最初に Linux とペアリングします)",
     "pinPlaceholder": "PIN",
     "humanize": {
       "prefixedHint": "{{message}} — {{hint}}",
@@ -2247,7 +2246,8 @@
     },
     "coloradoUnsupportedIata": "Colorado Mesh は、コロラド州のリージョンコード({{codes}})またはテストのみを受け付けています。{{iata}} はブローカーによって拒否されています。",
     "coloradoUseSuggestedIata": "{{iata}} を使用してください",
-    "rePairConfirmMessage": "これにより、ラジオが新しいPINを示す前に、現在のペアリングが削除されます。キャンセルまたはペアリングが失敗した場合は、ラジオを再度ペアリングする必要があります。"
+    "rePairConfirmMessage": "これにより、ラジオが新しいPINを示す前に、現在のペアリングが削除されます。キャンセルまたはペアリングが失敗した場合は、ラジオを再度ペアリングする必要があります。",
+    "stageEnterPinLinux": "ラジオに表示されているPINを入力してください"
   },
   "contactGroupsModal": {
     "failedLoadMembers": "メンバーのロードに失敗しました: {{message}}",

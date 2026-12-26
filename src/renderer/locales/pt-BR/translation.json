@@ -1411,7 +1411,6 @@
     "stagePairingPin": "Emparelhando com PIN…",
     "stagePairingFailed": "O emparelhamento falhou. Por favor, emparelhe novamente o seu dispositivo.",
     "stageCheckingPairing": "Verificando o emparelhamento Bluetooth…",
-    "stageEnterPinLinux": "Digite o PIN mostrado no seu dispositivo (emparelhe primeiro com o Linux)",
     "pinPlaceholder": "PIN",
     "humanize": {
       "prefixedHint": "{{message}} — {{hint}}",
@@ -2248,7 +2247,8 @@
     },
     "coloradoUnsupportedIata": "Colorado Mesh só aceita códigos de região do Colorado ({{codes}}) ou teste — {{iata}} é rejeitado pelo corretor.",
     "coloradoUseSuggestedIata": "Utilização {{iata}}",
-    "rePairConfirmMessage": "Isso remove o emparelhamento atual antes que o rádio mostre um novo PIN. Se você cancelar ou emparelhar falhar, você precisará emparelhar o rádio novamente."
+    "rePairConfirmMessage": "Isso remove o emparelhamento atual antes que o rádio mostre um novo PIN. Se você cancelar ou emparelhar falhar, você precisará emparelhar o rádio novamente.",
+    "stageEnterPinLinux": "Digite o PIN mostrado agora no seu rádio"
   },
   "contactGroupsModal": {
     "failedLoadMembers": "Falha ao carregar membros: {{message}}",

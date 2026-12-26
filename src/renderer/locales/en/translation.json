@@ -2332,7 +2332,7 @@
     "stagePairingPin": "Pairing with PIN…",
     "stagePairingFailed": "Pairing failed. Please re-pair your device.",
     "stageCheckingPairing": "Checking Bluetooth pairing…",
-    "stageEnterPinLinux": "Enter the PIN shown on your device (pair with Linux first)",
+    "stageEnterPinLinux": "Enter the PIN now shown on your radio",
     "stageEnterPinWindows": "Enter the PIN shown on your radio to pair it with Windows",
     "stagePairingWindows": "Pairing with Windows…",
     "liamServerNote": "Liam's server is uplink-only — your node appears on his map but you won't receive messages from it.",
